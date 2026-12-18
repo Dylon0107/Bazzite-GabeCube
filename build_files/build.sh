@@ -13,7 +13,6 @@ cp -avf "/ctx/system_files"/. /
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 
 # this installs a package from fedora repos
-dnf5 install -y google-noto-fonts-all
 rpm --import https://downloads.1password.com/linux/keys/1password.asc
 
 cat <<'EOF' > /etc/yum.repos.d/1password.repo
@@ -26,7 +25,7 @@ repo_gpgcheck=1
 gpgkey=https://downloads.1password.com/linux/keys/1password.asc
 EOF
 dnf5 install -y 1password
-dnf5 -y config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/isv:/BrowserWorks/Fedora_44/isv:BrowserWorks.repo
+dnf5 -y config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/isv:/BrowserWorks/Fedora_45/isv:BrowserWorks.repo
 dnf5 -y install waterfox
 dnf5 -y copr enable ublue-os/staging
 dnf5 -y install darkly
